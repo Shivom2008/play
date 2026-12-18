@@ -1,0 +1,10 @@
+{
+  "$schema":"https://openapi.vercel.sh/vercel.json",
+  "framework":null,
+  "installCommand":"npm ci",
+  "buildCommand":"npm run build",
+  "outputDirectory":"public",
+  "functions":{"api/pc.mjs":{"maxDuration":60,"includeFiles":"data/**"}},
+  "rewrites":[{"source":"/admin","destination":"/admin.html"},{"source":"/admin/","destination":"/admin.html"}],
+  "headers":[{"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"X-Frame-Options","value":"DENY"},{"key":"Referrer-Policy","value":"same-origin"},{"key":"Content-Security-Policy","value":"default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"}]},{"source":"/api/(.*)","headers":[{"key":"Cache-Control","value":"no-store"}]}]
+}

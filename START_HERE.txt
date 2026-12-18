@@ -1,0 +1,50 @@
+PLAYCIRCUIT — VERCEL + SUPABASE DEPLOYMENT
+=========================================
+1. Extract this ZIP into a NEW folder. Do not upload your old .env or SQLite database.
+2. Create a project at https://supabase.com/dashboard.
+3. In Supabase SQL Editor, open a new query, paste the entire supabase/schema.sql
+   file, and click Run. This creates private Postgres tables.
+4. In your Supabase project, click Connect, choose Transaction pooler (port 6543)
+   and copy the connection URI. Replace the password placeholder with your database
+   password (URL-encode special characters in the password if necessary).
+5. Replace your GitHub repository contents with the files/folders from this ZIP.
+   Upload the CONTENTS, so package.json and vercel.json are at the repository root.
+   Do not upload .env, node_modules, or your old private SQLite file.
+6. In Vercel, import the updated GitHub repository. Keep Root Directory ./.
+   Choose Other / no framework preset; vercel.json contains the build configuration.
+   Node.js version 24.x. Install command npm ci; build npm run build; output public.
+7. Vercel -> Environment Variables: add the following for PRODUCTION only:
+   DATABASE_URL         = Supabase transaction-pooler URI
+   BREVO_API_KEY        = your active private Brevo API key
+   BREVO_SENDER_EMAIL   = your verified Brevo sender email
+   BREVO_SENDER_NAME    = PlayCircuit
+   OTP_SECRET           = existing valid 64-character hexadecimal secret
+   ADMIN_EMAILS         = the exact email of your authorized PlayCircuit user
+   OFFLINE_BOOKINGS_ENABLED = true
+   PAYMENTS_ENABLED     = false
+   PUBLIC_ORIGIN        = your actual HTTPS Vercel domain, no trailing path
+
+   For your first deployment, PUBLIC_ORIGIN can be omitted if Vercel system
+   environment variables are exposed; the production domain is picked automatically.
+   Set it explicitly after your domain is assigned and Redeploy if necessary.
+   Remove the old localhost PUBLIC_ORIGIN if you previously imported local .env.
+   Do not add DATA_DIR. Cloud storage is handled by Postgres now.
+   Use the Sensitive option for DATABASE_URL, BREVO_API_KEY and OTP_SECRET.
+   Do not send keys/passwords to other people or commit them to GitHub.
+8. Click Deploy. After it is ready, visit:
+   https://YOUR-DOMAIN/api/pc?route=/health
+   databaseReady should be true; emailConfigured should be true.
+   Then visit the main website, sign up/log in with actual email OTP, test a booking
+   request, and open https://YOUR-DOMAIN/admin to review it.
+9. Existing local users can be migrated optionally using the README instructions.
+   Otherwise the cloud database starts empty and users must register once.
+
+Important:
+- Vercel Hobby is designed for personal/non-commercial usage. If operating
+  PlayCircuit commercially, use a suitable paid plan or a compatible host.
+- Do not accept online money until payment merchant approval, venue contracts,
+  pricing/inventory verification, and live acceptance testing are completed.
+- All directory venues are public records with indicative prices; a reservation
+  request does not guarantee availability. Admin must contact venue/customer
+  before confirming the booking. Pay at venue means no online payment.
+- No live Supabase account, Brevo key or Vercel project is included.

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Booking Admin | PlayCircuit</title>
+<link rel="stylesheet" href="/admin.css?v=2">
+<script src="/admin.js?v=2" defer></script>
+</head>
+<body>
+<header class="topbar">
+ <a class="wordmark" href="/"><span class="mark">PC</span><span>play<span class="word-accent">circuit.</span><small>Administration</small></span></a>
+ <div class="topbar-right"><span id="adminIdentity" hidden></span><a class="secondary" href="/">View website</a><button class="secondary" id="logoutBtn" hidden>Sign out</button></div>
+</header>
+<main>
+ <section id="access" class="access-card" aria-live="polite">
+  <div class="access-mark">PC</div><h1 id="accessTitle">Checking admin access</h1><p id="accessMessage">Please wait while your session is verified.</p>
+  <a id="signIn" class="primary" href="/?next=admin#login" hidden>Sign in with email OTP</a><a class="secondary" href="/">Back to PlayCircuit</a>
+ </section>
+ <section id="dashboard" hidden>
+  <div class="page-head"><div><p class="eyebrow">Bookings</p><h1>Booking management</h1><p class="muted">Review reservations, confirm requests and track booking status.</p></div><button class="primary" id="refreshBtn">Refresh bookings</button></div>
+  <div class="mode-strip" id="modeStrip"></div>
+  <div class="metrics">
+   <button class="metric" data-filter="requested"><span>Awaiting approval</span><strong id="statRequested">—</strong><small>Venue requests</small></button>
+   <button class="metric" data-filter="confirmed_offline"><span>Confirmed offline</span><strong id="statConfirmed">—</strong><small>Pay at venue</small></button>
+   <button class="metric" data-filter="paid"><span>Online paid</span><strong id="statPaid">—</strong><small>Verified payments</small></button>
+   <button class="metric" data-filter=""><span>All bookings</span><strong id="statAll">—</strong><small>Includes history</small></button>
+  </div>
+  <section class="table-card">
+   <div class="table-head"><div><h2>Reservations</h2><p id="resultCount" class="muted" aria-live="polite">Loading…</p></div><form id="filters"><label class="search-label">Search<input id="search" type="search" placeholder="Name, email, venue or ID"></label><label>Status<select id="status"><option value="">All statuses</option><option value="requested">Awaiting approval</option><option value="confirmed_offline">Confirmed · pay at venue</option><option value="paid">Online paid</option><option value="pending">Payment pending</option><option value="review">Payment review</option><option value="refund_pending">Refund review</option><option value="creating">Processing</option><option value="cancelled">Cancelled</option><option value="expired">Expired</option></select></label><button type="submit" class="secondary">Search</button></form></div>
+   <div id="error" class="alert" role="alert" hidden></div>
+   <div class="table-scroll" tabindex="0"><table><thead><tr><th>Customer / reference</th><th>Venue</th><th>Date &amp; slots</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookingRows"></tbody></table></div>
+   <div class="pagination"><button class="secondary" id="prev" disabled>Previous</button><span id="pageLabel">Page 1</span><button class="secondary" id="next" disabled>Next</button></div>
+  </section>
+ </section>
+</main>
+<dialog id="actionDialog">
+ <div class="dialog-head"><h2 id="actionTitle"></h2><button class="icon-btn" id="closeAction" aria-label="Close">×</button></div>
+ <p id="actionSummary"></p>
+ <form id="actionForm">
+  <div id="approveFields" hidden><label>Confirmed hourly rate (₹)<input id="hourlyPrice" type="number" min="1" max="100000" step="1"></label><p id="approveTotal" class="muted"></p>
+  <label class="check"><input id="operatorConfirm" type="checkbox"><span>The venue operator has authorized and confirmed these exact slots.</span></label>
+  <label class="check"><input id="customerConfirm" type="checkbox"><span>The customer has agreed to the final price and pay-at-venue arrangement.</span></label></div>
+  <label id="cancelConfirmWrap" class="check" hidden><input id="cancelConfirm" type="checkbox"><span>The venue has acknowledged cancellation.</span></label>
+  <p id="actionNotice" class="muted"></p><p id="actionError" class="alert" role="alert" hidden></p>
+  <div class="dialog-actions"><button type="button" class="secondary" id="backAction">Back</button><button type="submit" class="primary" id="submitAction">Confirm</button></div>
+ </form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>

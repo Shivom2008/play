@@ -1,0 +1,32 @@
+/* Launch polish: progressive motion, with motor-accessibility preferences respected. */
+@keyframes lift-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes photo-in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+@keyframes soft-pulse{0%,100%{box-shadow:0 0 0 4px #d1f45924}50%{box-shadow:0 0 0 9px #d1f4590c}}
+@keyframes pop-in{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.hero-copy>*{animation:lift-in .65s cubic-bezier(.2,.75,.3,1) both}.hero-copy>*:nth-child(2){animation-delay:.09s}.hero-copy>*:nth-child(3){animation-delay:.16s}.hero-copy>*:nth-child(4){animation-delay:.23s}.hero-copy>*:nth-child(5){animation-delay:.29s}
+.hero-image{animation:photo-in .85s ease-out both}.hero-image img{transition:transform .8s ease}.hero-image:hover img{transform:scale(1.045)}.search-panel{animation:photo-in .55s .15s ease-out both}@media(min-width:781px){.search-panel{animation:search-in .6s .18s ease-out both}@keyframes search-in{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}}
+.status{animation:soft-pulse 2.8s infinite}.sport-card img,.venue-photo img,.auth-photos img{transition:transform .45s cubic-bezier(.2,.7,.3,1)}.sport-card:hover img,.venue-card:hover .venue-photo img{transform:scale(1.07)}.venue-photo{overflow:hidden}.venue-card{transition:box-shadow .25s,transform .25s}.venue-card:hover{box-shadow:0 12px 28px #142c1921;transform:translateY(-3px)}.favorite{transition:background .18s,transform .2s}.favorite:hover{transform:scale(1.12)}.favorite.saved{animation:pop-in .2s ease both}
+.section.reveal-ready{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.75,.3,1)}.section.reveal-ready.visible{opacity:1;transform:none}
+dialog[open] .modal{animation:pop-in .2s cubic-bezier(.2,.8,.3,1) both}.auth-mode .auth-card{animation:lift-in .35s ease both}.auth-photos img{animation:photo-in .55s ease both}.auth-photos img:nth-child(2){animation-delay:.07s}.auth-photos img:nth-child(3){animation-delay:.14s}.auth-photos img:nth-child(4){animation-delay:.21s}.auth-form input{transition:border-color .2s,box-shadow .2s}.auth-form input:focus{border-color:#698c40;box-shadow:0 0 0 3px #a4c96430}.email-symbol{font-size:1.65rem!important;letter-spacing:0!important;line-height:1.25!important}.otp-preview span{font-size:15px!important}.release-alert{background:#f4f7ef;border:1px solid #dce4d8;border-radius:12px;padding:16px;color:#516449;margin:12px 0}.release-alert strong{display:block;margin-bottom:4px}.payment-error{font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}.section.reveal-ready{opacity:1;transform:none}.hero-image:hover img,.sport-card:hover img,.venue-card:hover,.venue-card:hover .venue-photo img{transform:none}}
+
+/* Directory listings: generic sport imagery and indicative rates. */
+.directory-photo-label{position:absolute;left:12px;bottom:10px;background:rgba(10,31,27,.8);color:#fff;padding:3px 7px;border-radius:4px;font-size:10px;line-height:1.5}
+.directory-rating{color:#174c39;font-weight:600}
+.venue-info h3{overflow-wrap:anywhere}
+.venue-bottom .price{min-width:0}
+.venue-bottom .price small{display:block;line-height:1.4;font-size:11px}
+.venue-bottom .btn{flex-shrink:0}
+#dialogContent a.btn{text-decoration:none;text-align:center;display:block}
+
+/* Offline reservation requests and payment options */
+.booking-methods{border:0;padding:0;margin:0;display:grid;gap:8px}
+.booking-methods legend{font-weight:700;margin-bottom:7px}
+.booking-methods .payment-choice{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #dce2da;border-radius:10px;cursor:pointer;margin:0}
+.booking-methods .payment-choice input{width:16px;height:16px;min-height:0;margin:0;accent-color:#315a49;flex-shrink:0}
+.booking-methods .payment-choice span{display:grid;gap:3px}
+.booking-methods .payment-choice small{font-size:12px;font-weight:400;color:#65736c}
+.booking-methods .method-unavailable{opacity:.64;cursor:not-allowed;background:#f6f6f3}
+.booking-notice{background:#f1f4e9;color:#486052;padding:11px 13px;border-radius:9px;font-size:13px;line-height:1.5}
+.venue-map-link{color:#315d49;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.admin-link{margin:10px 0;background:#deeeb6;color:#173a2a}
